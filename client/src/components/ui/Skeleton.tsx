@@ -1,10 +1,11 @@
 interface Props {
   className?: string;
   rounded?: string;
+  style?: React.CSSProperties;
 }
 
-export function Skeleton({ className = '', rounded = 'rounded-lg' }: Props) {
-  return <div className={`skeleton ${rounded} ${className}`} />;
+export function Skeleton({ className = '', rounded = 'rounded-lg', style }: Props) {
+  return <div className={`skeleton ${rounded} ${className}`} style={style} />;
 }
 
 export function DashboardSkeleton() {
