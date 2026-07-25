@@ -270,8 +270,8 @@ Backend  : http://localhost:5000
 
 ### Connect with Me
 
-- GitHub: https://github.com/ShryCreates
-- LinkedIn: https://www.linkedin.com/in/shreya-kumari-24a249333/
-- Email: shry1012005@gmail.com
+- GitHub: https://github.com/mihiragath/Project_management_tool
+- LinkedIn: https://www.linkedin.com/in/mihir-agath-cs2027/
+- Email: mihiragath8@gmail.com
 
 ---
