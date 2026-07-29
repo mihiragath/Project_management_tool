@@ -1,0 +1,41 @@
+name: Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to deploy to"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    name: Manual Deploy
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to ${{ github.event.inputs.environment }}
+        run: |
+          echo "Deploying to ${{ github.event.inputs.environment }}"
+          # Add your deployment commands here
+
+      - name: Verify deployment
+        run: |
+          echo "Verifying ${{ github.event.inputs.environment }} deployment"
+          # Add your verification commands here
+
+      - name: Notify
+        uses: 8398a7/action-slack@v3
+        if: always()
+        with:
+          status: ${{ job.status }}
+          text: "Deployment to ${{ github.event.inputs.environment }} - ${{ job.status }}"
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}

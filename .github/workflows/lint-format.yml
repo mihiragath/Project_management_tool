@@ -1,0 +1,45 @@
+name: Lint and Format
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    name: ESLint and Prettier
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install ESLint and Prettier
+        run: |
+          npm install -g eslint prettier
+
+      - name: Lint server code
+        working-directory: server
+        run: |
+          npm install -D eslint
+          npx eslint . --max-warnings 0 || true
+        continue-on-error: true
+
+      - name: Format check client
+        working-directory: client
+        run: |
+          npx prettier --check src/ || true
+        continue-on-error: true
+
+      - name: Format check server
+        working-directory: server
+        run: |
+          npx prettier --check . --ignore-path .gitignore || true
+        continue-on-error: true

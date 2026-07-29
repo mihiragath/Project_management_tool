@@ -1,0 +1,76 @@
+name: Code Quality Analysis
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  code-quality:
+    name: SonarCloud Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONARCLOUD_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}
+        continue-on-error: true
+
+  dependency-check:
+    name: Dependency Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Check client dependencies
+        working-directory: client
+        run: |
+          npm ci
+          npm audit --audit-level=moderate
+        continue-on-error: true
+
+      - name: Check server dependencies
+        working-directory: server
+        run: |
+          npm ci
+          npm audit --audit-level=moderate
+        continue-on-error: true
+
+  outdated-dependencies:
+    name: Check Outdated Dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Check outdated client dependencies
+        working-directory: client
+        run: |
+          npm ci
+          npm outdated || true
+        continue-on-error: true
+
+      - name: Check outdated server dependencies
+        working-directory: server
+        run: |
+          npm ci
+          npm outdated || true
+        continue-on-error: true

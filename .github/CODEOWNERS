@@ -1,0 +1,16 @@
+# Default owners for everything in the repo
+
+- @your-username
+
+# Server code
+
+/server/ @your-username
+
+# Client code
+
+/client/ @your-username
+
+# Docker configuration
+
+/Dockerfile\* @your-username
+docker-compose.yml @your-username
